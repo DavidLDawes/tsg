@@ -5,7 +5,10 @@
 
 version: 2
 updates:
-  - package-ecosystem: "nodejs" # See documentation for possible values
-    directory: "/" # Location of package manifests
+  # Was "nodejs", which Dependabot rejects, so it never ran. The repo has no
+  # package.json (it ships prebuilt bundles), so the workflow actions are its
+  # only dependencies.
+  - package-ecosystem: "github-actions"
+    directory: "/"
     schedule:
       interval: "weekly"
